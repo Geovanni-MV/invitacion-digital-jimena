@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis XV - Jimena</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="cielo" aria-hidden="true"></div>
+<main>
+  <div class="marco izq" aria-hidden="true"></div><div class="marco der" aria-hidden="true"></div>
+
+  <header>
+    <h1><img src="img/cabecera.png" alt="Mis XV Jimena, 27 de febrero de 2027"></h1>
+    <i class="destello"></i>
+  </header>
+
+  <section class="cuenta" aria-label="Cuenta regresiva">
+    <img src="img/cuenta.png" alt="">
+    <b id="d">0</b><b id="h">0</b><b id="m">0</b><b id="s">0</b>
+  </section>
+
+  <section class="reveal">
+    <h2><img src="img/t_ceremonia.png" alt="Ceremonia y recepción"></h2>
+    <div class="lugar">
+      <div>
+        <h3>Salón de Eventos<br>Las Linternas</h3>
+        <p>Av. de las Luces #425,<br>Jardines del Sol</p>
+        <a class="boton" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n+de+Eventos+Las+Linternas+M%C3%A9rida"><img src="img/btn_maps.png" alt="Ver ubicación en Google Maps"></a>
+      </div>
+      <img src="img/mapa.png" alt="Mapa ilustrativo">
+    </div>
+    <div class="horarios">
+      <img src="img/horarios.png" alt="Misa, recepción y vals">
+      <span>18:00 hrs</span><span>20:00 hrs</span><span>21:30 hrs</span>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <img src="img/padres.png" alt="Padres: Johana Guadalupe Sanchez Solis y Manuel Jesús Báez Segura. Padrinos: Samy Rafael Castillo Solis y Rubi Marisol Sosa Palomo, Sarahy del Carmen Sanchez Solis">
+  </section>
+
+  <section class="reveal">
+    <h2><img src="img/t_confirmar.png" alt="Confirmar asistencia"></h2>
+    <p id="pase" hidden></p>
+    <a class="boton ancho" id="confirmar" target="_blank" rel="noopener"><img src="img/btn_whatsapp.png" alt="Confirmar por WhatsApp"></a>
+  </section>
+
+  <section class="reveal" id="envio">
+    <form id="form">
+      <img class="tenv" src="img/t_enviar.png" alt="Enviar invitación">
+      <p class="intro">Selecciona el número de invitados para enviar su pase</p>
+      <span id="et">Número de invitados</span>
+      <div class="contador" role="group" aria-labelledby="et">
+        <button type="button" id="menos" aria-label="Quitar invitado">−</button>
+        <output id="num" aria-live="polite">3 invitados</output>
+        <button type="button" id="mas" aria-label="Agregar invitado">+</button>
+      </div>
+      <label for="nombre">Nombre del invitado principal</label>
+      <input id="nombre" placeholder="Ej. Familia Martínez" required maxlength="60">
+      <button class="boton enviar"><img src="img/btn_enviar.png" alt="Enviar invitación"></button>
+      <small>¡Gracias por acompañarnos en este gran día!</small>
+    </form>
+  </section>
+
+  <footer><img src="img/pie.png" alt=""></footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
