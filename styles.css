@@ -52,3 +52,20 @@ footer{margin-top:-20px}footer img{width:100%}
 footer{margin-top:calc(min(100vw,430px)*-.38);pointer-events:none}
 #envio[hidden] + footer{margin-top:0}
 .intro{font-size:.85rem}.enviar{width:100%;margin-top:4px}small{font-size:.72rem}
+
+/* Reproductor de música */
+.musica{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:10;width:44px;height:44px;border-radius:50%;border:1.5px solid #cfae83;background:#fdf2f4ee;color:#684078;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px #68407833;transition:transform .2s}
+.musica:hover{transform:scale(1.08)}.musica:active{transform:scale(.94)}
+.musica svg{grid-area:1/1;width:22px;height:22px;fill:currentColor}
+.musica .off,.musica[aria-pressed="true"] .on{display:none}
+.musica[aria-pressed="true"] .off{display:block}
+.musica:not([aria-pressed="true"])::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid #cfae83;animation:onda 2.4s ease-out infinite}
+@keyframes onda{from{opacity:.8;scale:.9}to{opacity:0;scale:1.35}}
+
+
+/* Aviso para invitar a activar la música */
+.aviso{position:fixed;top:max(18px,calc(env(safe-area-inset-top) + 4px));right:68px;z-index:10;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 90px);padding:8px 8px 8px 14px;border-radius:14px;border:1.5px solid #cfae83;background:#fdf2f4;color:#684078;font:600 .82rem Lora,serif;box-shadow:0 6px 18px #68407833;animation:entra-aviso .6s cubic-bezier(.2,1.4,.4,1) both}
+.aviso::after{content:"";position:absolute;right:-7px;top:50%;width:12px;height:12px;background:#fdf2f4;border:1.5px solid #cfae83;border-width:1.5px 1.5px 0 0;rotate:45deg;translate:0 -50%}
+.aviso button{font:600 .8rem Lora,serif;color:#fff;background:#684078;border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
+.aviso[hidden]{display:none}.aviso.sale{opacity:0;translate:10px 0;transition:.5s}
+@keyframes entra-aviso{from{opacity:0;translate:14px 0}}

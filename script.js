@@ -41,3 +41,42 @@ $("confirmar").href = wa(
   WHATSAPP,
   "Hola, confirmo mi asistencia a los XV de Jimena."
 );
+
+// ---- Música de fondo ----
+const audio = document.getElementById("audio");
+const btnMusica = document.getElementById("musica");
+audio.volume = 0.7;
+let silenciado = false;
+
+const aviso = document.getElementById("aviso");
+const cerrarAviso = () => {
+  aviso.classList.add("sale");
+  setTimeout(() => aviso.hidden = true, 500);
+};
+const iniciar = () => {
+  if (silenciado) return;
+  audio.play().then(() => { quitarRespaldo(); cerrarAviso(); }).catch(() => {});
+};
+// Respaldo: el primer toque en cualquier parte también inicia la música.
+const respaldo = e => { if (!btnMusica.contains(e.target)) iniciar(); };
+const eventos = ["click", "pointerup", "touchend", "keydown"];
+const quitarRespaldo = () => eventos.forEach(ev => removeEventListener(ev, respaldo));
+eventos.forEach(ev => addEventListener(ev, respaldo, { passive: true }));
+
+// Aviso junto al botón: aparece al entrar y se oculta solo.
+setTimeout(() => { if (audio.paused && !silenciado) { aviso.hidden = false; setTimeout(cerrarAviso, 10000); } }, 1200);
+document.getElementById("activar").addEventListener("click", iniciar);
+
+btnMusica.addEventListener("click", () => {
+  // Si aún no suena, el primer toque la inicia (no la silencia)
+  if (audio.paused && !silenciado) { iniciar(); return; }
+  silenciado = !silenciado;
+  btnMusica.setAttribute("aria-pressed", silenciado);
+  btnMusica.setAttribute("aria-label", silenciado ? "Activar música" : "Silenciar música");
+  if (silenciado) audio.pause(); else audio.play().catch(() => {});
+});
+
+// Pausa al salir de la pestaña o apagar la pantalla, y reanuda al volver
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) audio.pause(); else if (!silenciado && audio.currentTime > 0) audio.play().catch(() => {});
+});
