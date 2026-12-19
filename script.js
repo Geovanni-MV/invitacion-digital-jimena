@@ -1,6 +1,6 @@
 // Número que recibe las confirmaciones, con lada de país (ej. "5219991234567").
 // Vacío: WhatsApp deja elegir el contacto.
-const WHATSAPP = "9979770498";
+const WHATSAPP = "529971000695";
 const FECHA = new Date("2027-02-27T18:00:00-06:00"); // hora de Mérida
 const $ = (id) => document.getElementById(id);
 const wa = (tel, texto) =>
