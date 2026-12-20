@@ -5,14 +5,14 @@ main{max-width:430px;margin:auto;position:relative;overflow:hidden;background:#f
 img{max-width:100%;display:block;margin:auto}
 section{padding:14px 28px;position:relative}
 h2{margin-bottom:14px}
-.cuenta{container-type:inline-size;padding:14px 18px}
+.cuenta{container-type:inline-size;padding:0px 18px}
 .cuenta>div,.cuenta{position:relative}
 .cuenta b{position:absolute;top:calc(14px + (100% - 28px)*.42);width:15%;translate:-50% 0;color:var(--morado);font-size:7.5cqw;font-variant-numeric:lining-nums tabular-nums}
 #d{left:calc(18px + (100% - 36px)*.2)}#h{left:calc(18px + (100% - 36px)*.405)}
 #m{left:calc(18px + (100% - 36px)*.61)}#s{left:calc(18px + (100% - 36px)*.81)}
 .lugar{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;text-align:left}
 .lugar h3{font-size:1.05rem}.lugar p{font-size:.85rem;margin:8px 0 10px}
-.horarios{position:relative;margin-top:18px;padding-bottom:14px}
+.horarios{position:relative;padding-bottom:5px}
 .horarios span{position:absolute;bottom:8px;font-size:.8rem}
 .horarios span:nth-of-type(1){left:10%}.horarios span:nth-of-type(2){left:45.5%}.horarios span:nth-of-type(3){left:82%}
 .boton{display:block;border:0;background:none;cursor:pointer;transition:transform .2s}
